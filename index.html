@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Csötönyi Norbert – szakmai idővonal</title>
+<style>
+body{font:16px system-ui,sans-serif;background:#fafafa;color:#20242a;margin:0}
+main{max-width:1000px;margin:auto;padding:28px}
+h1{font-size:28px;margin-bottom:4px}
+h2{font-size:20px;margin:32px 0 8px}
+p{color:#555}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:1px solid #bbb;border-radius:8px;padding:8px 12px;background:white;color:#20242a}
+button:hover{background:#eee}
+button.primary{background:#159b76;border-color:#159b76;color:white;font-weight:600}
+button.primary:hover{background:#11805f}
+button:disabled{opacity:.6;cursor:default}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:20px 0}
+.status{font-size:14px;font-weight:600}
+.status.ok{color:#11805f}.status.err{color:#b3261e}.status.busy{color:#555}
+.howto{background:#fff;border:1px solid #ddd;border-radius:12px;padding:12px 16px;margin:16px 0}
+.howto ol{margin:6px 0;padding-left:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:#eee;border:1px solid #ccc;border-radius:12px;padding:14px}
+.stat input{font-size:30px;font-weight:bold;width:100%;border:0;background:transparent}
+.stat textarea{background:transparent;border:0;width:100%;resize:vertical}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin:24px 0}
+.entry{display:grid;grid-template-columns:120px 24px 1fr;gap:10px;position:relative;margin:0 0 10px}
+.year{width:100%;box-sizing:border-box;text-align:right;font-weight:bold;border:0;background:transparent;padding:12px 0}
+.dot{width:16px;height:16px;border-radius:50%;background:var(--c);margin:16px auto;z-index:1}
+.entry:not(:last-child):before{content:'';position:absolute;left:141px;top:24px;bottom:-24px;width:2px;background:#ccc}
+.panel{background:var(--bg);border:1px solid transparent;border-radius:12px;padding:12px 16px}
+.uncertain .panel{border:2px dashed var(--c)}
+.panel input,.panel textarea{display:block;width:100%;box-sizing:border-box;border:1px solid transparent;background:transparent;padding:4px;color:inherit}
+.panel input{font-weight:650;font-size:18px}
+.panel textarea{resize:vertical;min-height:44px}
+.panel input:focus,.panel textarea:focus,.year:focus{outline:1px solid #888;background:white}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;margin-top:8px}
+.controls button{padding:4px 8px}
+.note{background:#ffffff80!important;border:1px solid #ddd!important;border-radius:6px;margin-top:8px}
+.general{width:100%;box-sizing:border-box;min-height:120px;border:1px solid #ccc;border-radius:10px;padding:10px;background:white;resize:vertical}
+.small{font-size:13px;color:#666}
+@media(max-width:600px){main{padding:14px}.stats{grid-template-columns:1fr 1fr}.entry{grid-template-columns:72px 16px 1fr;gap:5px}.entry:not(:last-child):before{left:84px}.panel{padding:8px}.year{font-size:12px}}
+@media print{.toolbar,.controls,.small,.howto{display:none}.entry{break-inside:avoid}body{background:white}}
+</style>
+</head>
+<body>
+<main>
+<h1>Csötönyi Norbert szakmai életútja</h1>
+<p>A pécsi vendéglátó iskolától a szövetség elnöki székéig • 1995–2026</p>
+
+<div class="howto">
+<strong>Így tudod átnézni:</strong>
+<ol>
+<li>Bármelyik mezőbe beleírhatsz: évszám, cím, leírás, számok.</li>
+<li>A szaggatott keretes tételeknél pontosítás kell. A „Megjegyzés” mezőbe írd a választ vagy a forrást.</li>
+<li>A végén kattints a <strong>Mentés és elküldés</strong> gombra. Ezzel hozzánk kerül a teljes idővonal.</li>
+</ol>
+Menet közben is elküldheted, többször is. Belépés nem kell.
+</div>
+
+<div class="stats" id="stats"></div>
+<div class="toolbar">
+<button onclick="add()">＋ Új mérföldkő</button>
+<button class="primary" onclick="send()">Mentés és elküldés</button>
+<button onclick="window.print()">Nyomtatás / PDF</button>
+<span class="status" id="status1" role="status"></span>
+</div>
+<div class="legend" id="legend"></div>
+<div id="timeline"></div>
+
+<h2>Egyéb megjegyzés</h2>
+<p class="small">Ami nem fér egy tételhez: hiányzó állomás, más sorrend, kérdés.</p>
+<textarea class="general" id="general" placeholder="Ide írhatsz bármit…"></textarea>
+<div class="toolbar">
+<button class="primary" onclick="send()">Mentés és elküldés</button>
+<span class="status" id="status2" role="status"></span>
+</div>
+</main>
+
+<script id="seed" type="application/json">{"stats":[["50","verseny (2005–2011)"],["30","dobogós helyezés"],["4","magyar bajnoki cím – mentorként (pontosítandó)"],["1","IBA-világbajnoki bronz – mentorként (pontosítandó)"]],"items":[["1995","Vendéglátó iskola, Pécs","Tanulmányai után felszolgálóként dolgozott.",0,false,""],["2001–2003","Óceánjáró hajók, Karib-térség","A legénységi menzán kezdett, majd a pult mögött dolgozott.",0,true,"Pontos időszak (2001 vagy 2002?) és hajótársaság?"],["2005–2011","Versenyzői évek","50 verseny, 30 dobogós helyezés. Később mentor és műsorvezető.",2,true,"Hazai és nemzetközi versenyek pontos száma?"],["?","HajóPincér Iskola alapítása","Az aktív versenyzői időszakban.",1,true,"Pontos év?"],["?","BestMixer Iskola alapítása","Később országos iskolahálózattá fejlődött.",1,true,"2005 vagy 2010 körül?"],["2010","Pécs koktélja","Jótékonysági kezdeményezés.",0,true,"Forrás és részletek ellenőrzése."],["2011","Honey-Flower koktél","A SzeptEmber Feszt hivatalos koktélja.",0,true,"Forrás ellenőrzése."],["2012","Hajdinák Dávid végez a BestMixerben","Később a Carnival Cruise Line bármenedzsere lett.",1,true,""],["2018","Pannon Filharmonikusok","Koktélok a Valentin-napi koncerten.",0,true,""],["2019","IBA-világbajnoki bronz","A csapatával; ugyanebben az évben magyar Cocktail és Flair bajnoki cím.",2,false,""],["2020","Felnőttképzési nyilvántartás","B/2020/004199",1,true,""],["2021","Best Barista indulása","Önálló barista márka.",1,true,"Pontos év?"],["2022","Széchenyi Stádium díj","Szakmai és közösségi elismerés.",2,true,"A díj pontos indoklása?"],["2023","A Magyar Bártender Szövetség alelnöke","Szakmai előadások és workshopok.",0,true,""],["2025","IBA magyar bajnoki cím és ciprusi 2. hely","A csapatával.",2,false,""],["2026","BestBar lakásbár","Pécsen és Budapesten működik; hat márka vezetése.",1,false,"Melyik hat márka?"],["2026","A Magyar Bártender Szövetség elnöke","A tisztséget 2026-ra vállalta.",0,false,""],["?","Hajópincér-felszolgáló ismeretek","Szakmai kiadvány társszerzője Pataky Andrea és Hadnagy János mellett.",3,true,"Kiadás éve? Adatok ellenőrzése."]]}</script>
+<script>
+{
+const ACCESS_KEY='WEB3FORMS_ACCESS_KEY';
+const cats=['Szakmai pálya','Iskolák és márkák','Eredmények és díjak','Publikációk'],colors=['#2877c7','#e16b37','#159b76','#8355b4'],bgs=['#edf3fc','#fff1ed','#eaf8f3','#f4eefb'];
+const seed=JSON.parse(document.getElementById('seed').textContent);
+let data=JSON.parse(JSON.stringify(seed));data.general='';
+const key='norbert-timeline-online-v1';
+try{const s=localStorage.getItem(key);if(s){const d=JSON.parse(s);if(d&&d.items&&d.stats)data=Object.assign({general:''},d)}}catch(e){}
+function persist(){try{localStorage.setItem(key,JSON.stringify(data))}catch(e){}}
+function el(tag,props={},parent){const e=document.createElement(tag);Object.assign(e,props);if(parent)parent.append(e);return e}
+function field(parent,tag,value,fn,cls){const e=el(tag,{value,className:cls||'',oninput:()=>{fn(e.value);persist()}},parent);return e}
+function render(){
+  const s=document.getElementById('stats');s.replaceChildren();
+  data.stats.forEach(a=>{const b=el('div',{className:'stat'},s);field(b,'input',a[0],v=>a[0]=v);field(b,'textarea',a[1],v=>a[1]=v)});
+  const l=document.getElementById('legend');l.replaceChildren();
+  cats.forEach((c,i)=>{const x=el('span',{textContent:'● '+c},l);x.style.color=colors[i]});
+  el('span',{textContent:'┄ Pontosítandó'},l);
+  const t=document.getElementById('timeline');t.replaceChildren();
+  data.items.forEach((a,i)=>{
+    const r=el('div',{className:'entry'+(a[4]?' uncertain':'')},t);
+    r.style.setProperty('--c',colors[a[3]]);r.style.setProperty('--bg',bgs[a[3]]);
+    field(r,'input',a[0],v=>a[0]=v,'year');el('div',{className:'dot'},r);
+    const p=el('div',{className:'panel'},r);
+    field(p,'input',a[1],v=>a[1]=v);field(p,'textarea',a[2],v=>a[2]=v);
+    const n=field(p,'textarea',a[5],v=>a[5]=v,'note');n.placeholder='Megjegyzés, pontosítás, forráslink…';
+    const c=el('div',{className:'controls'},p);
+    const sel=el('select',{},c);cats.forEach((x,j)=>el('option',{textContent:x,value:j},sel));sel.value=a[3];
+    sel.onchange=()=>{a[3]=+sel.value;persist();render()};
+    const lab=el('label',{},c);el('input',{type:'checkbox',checked:a[4],onchange:e=>{a[4]=e.target.checked;persist();render()}},lab);lab.append(' Pontosítandó');
+    for(const [txt,d] of [['↑',-1],['↓',1]])el('button',{textContent:txt,disabled:!data.items[i+d],onclick:()=>{[data.items[i],data.items[i+d]]=[data.items[i+d],data.items[i]];persist();render()}},c);
+    el('button',{textContent:'Törlés',onclick:()=>{if(confirm('Törlöd ezt a mérföldkövet?')){data.items.splice(i,1);persist();render()}}},c);
+  });
+  const g=document.getElementById('general');g.value=data.general||'';
+}
+document.getElementById('general').addEventListener('input',e=>{data.general=e.target.value;persist()});
+function add(){data.items.push(['?','Új mérföldkő','',0,true,'']);persist();render();document.getElementById('timeline').lastElementChild.scrollIntoView({behavior:'smooth'})}
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function report(){
+  const L=[];
+  L.push('SZÁMOK');
+  data.stats.forEach((a,i)=>{const ch=!seed.stats[i]||!same(a,seed.stats[i]);L.push((ch?'✎ MÓDOSÍTVA  ':'   ')+a[0]+' – '+a[1])});
+  L.push('','IDŐVONAL (✎ = módosított vagy új tétel)');
+  data.items.forEach(a=>{
+    const orig=seed.items.some(b=>same(a,b));
+    L.push('');
+    L.push((orig?'':'✎ ')+a[0]+' | '+a[1]+' ['+cats[a[3]]+(a[4]?', pontosítandó':'')+']');
+    if(a[2])L.push('   '+a[2]);
+    if(a[5])L.push('   Megjegyzés: '+a[5]);
+  });
+  const del=seed.items.filter(b=>!data.items.some(a=>a[1]===b[1]));
+  if(del.length){L.push('','TÖRÖLT VAGY ÁTNEVEZETT EREDETI TÉTELEK');del.forEach(b=>L.push('   '+b[0]+' | '+b[1]))}
+  L.push('','EGYÉB MEGJEGYZÉS',data.general?data.general:'(üres)');
+  return L.join('\n');
+}
+function setStatus(cls,txt){for(const id of ['status1','status2']){const s=document.getElementById(id);s.className='status '+cls;s.textContent=txt}}
+let busy=false;
+async function send(){
+  if(busy)return;busy=true;
+  document.querySelectorAll('button.primary').forEach(b=>b.disabled=true);
+  setStatus('busy','Küldés…');
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({access_key:ACCESS_KEY,subject:'Norbi idővonal – mentés '+new Date().toLocaleString('hu-HU'),from_name:'Norbi idővonal-oldal',message:report(),adatok_json:JSON.stringify(data)})});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&j.success){setStatus('ok','Elküldve, köszönjük! '+new Date().toLocaleTimeString('hu-HU',{hour:'2-digit',minute:'2-digit'}))}
+    else throw new Error(j.message||('HTTP '+r.status));
+  }catch(e){
+    setStatus('err','Nem sikerült elküldeni. A módosításaid megmaradtak ebben a böngészőben, próbáld újra pár perc múlva.');
+  }finally{busy=false;document.querySelectorAll('button.primary').forEach(b=>b.disabled=false)}
+}
+window.add=add;window.send=send;
+render();
+}
+</script>
+</body>
+</html>
